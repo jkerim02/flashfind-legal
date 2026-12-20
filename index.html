@@ -3,21 +3,335 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Privacy, terms and support | Flash Find</title>
-<link rel="stylesheet" href="style.css">
+<title>Flash Find: Reflex Game | Coming soon to Android</title>
+<meta name="description" content="Lights flash. Tap them before they fade. Skip the mines. Flash Find is a fast reflex game for Android by JaKe Studio. Get an email the day it launches.">
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111215" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Flash Find">
+<meta property="og:title" content="Flash Find: Reflex Game, coming soon">
+<meta property="og:description" content="Lights flash. Tap them before they fade. Get notified when it launches on Android.">
+<meta property="og:url" content="https://jkerim02.github.io/flashfind-legal/">
+<meta property="og:image" content="https://jkerim02.github.io/flashfind-legal/assets/share.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Outfit;font-weight:400 800;font-display:swap;src:url(assets/outfit.woff2) format("woff2")}
+:root{--bg:#f4f1ea;--card:#fff;--ink:#17181c;--mut:#5d5e64;--line:#e0dace;--soft:#efebe3;--hot:#c2371a;--acc:#ff5a36;--btn:#17181c;--btnT:#fff;--ok:#0f8a64;--off:#d8d1c3}
+@media (prefers-color-scheme:dark){:root{--bg:#111215;--card:#1b1c21;--ink:#f2efe8;--mut:#a5a5ab;--line:#303138;--soft:#24262c;--hot:#ff8a6b;--btn:#f2efe8;--btnT:#17181c;--ok:#3ddba6;--off:#3a3c44}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Outfit,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--hot)}
+a:focus-visible,button:focus-visible,input:focus-visible,.cell:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.wrap{display:flex;align-items:center;justify-content:space-between;padding-top:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.4px;color:var(--ink);text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:10px}
+.pill{font-size:14px;font-weight:600;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:44px 0 24px}
+h1{font-size:clamp(40px,7.4vw,68px);line-height:1.02;letter-spacing:-2px;margin:0 0 14px;font-weight:800}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{font-size:clamp(18px,2.4vw,21px);color:var(--mut);margin:0 0 26px;max-width:30em}
+form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 10px 30px rgba(0,0,0,.06);max-width:480px}
+label.f{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+.row{display:flex;gap:10px}
+input[type=email]{flex:1;min-width:0;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px}
+input[type=email]:focus{border-color:var(--acc);outline:none}
+input[aria-invalid=true]{border-color:var(--hot)}
+button.go{font:inherit;font-weight:800;font-size:17px;border:0;border-radius:14px;padding:0 20px;min-height:50px;background:var(--acc);color:#fff;cursor:pointer;white-space:nowrap}
+button.go:hover{background:#e0441f}
+button.go[disabled]{opacity:.65;cursor:default}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--mut);margin-top:12px;cursor:pointer;line-height:1.4}
+.check input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--acc)}
+.check b{color:var(--ink);font-weight:600}
+.msg{font-size:15px;margin:12px 0 0;min-height:1px}
+.msg.err{color:var(--hot);font-weight:600}
+.done{display:none;text-align:left}
+.done h2{margin:0 0 4px;font-size:24px;letter-spacing:-.5px}
+.done p{margin:0 0 14px;color:var(--mut)}
+form.sent .ask{display:none}form.sent .done{display:block}
+.share{display:flex;flex-wrap:wrap;gap:8px}
+.share button,.share a{font:inherit;font-size:15px;font-weight:700;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:9px 14px;cursor:pointer;text-decoration:none}
+.share button:hover,.share a:hover{border-color:var(--acc)}
+.play{display:none;margin-top:14px}
+.small{font-size:14px;color:var(--mut);margin-top:12px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* the board */
+.stage{display:flex;flex-direction:column;align-items:center;gap:14px}
+.frame{background:#17181c;border-radius:36px;padding:16px;width:min(100%,400px);box-shadow:0 24px 60px rgba(0,0,0,.18)}
+.board{background:var(--card);border-radius:24px;padding:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cell{aspect-ratio:1;border-radius:22%;border:0;padding:0;background:var(--soft);cursor:pointer;position:relative;transition:transform .12s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.cell::before,.cell::after{content:"";position:absolute;border-radius:50%;opacity:0;transform:scale(.4);transition:opacity .12s,transform .12s}
+.cell::before{inset:24%}.cell::after{inset:39%}
+.cell.on::before,.cell.on::after,.cell.gold::before,.cell.gold::after,.cell.mine::before,.cell.mine::after{opacity:1;transform:none}
+.cell.on::before{background:#ff5a36;box-shadow:0 0 0 7px rgba(255,90,54,.18),0 0 22px rgba(255,90,54,.5)}.cell.on::after{background:#ff947c}
+.cell.gold::before{background:#f08c00;box-shadow:0 0 0 7px rgba(240,140,0,.18),0 0 22px rgba(240,140,0,.45)}.cell.gold::after{background:#ffc078}
+.cell.mine::before{background:#17181c;box-shadow:0 0 0 3px #ff5a36}.cell.mine::after{background:#ff5a36;inset:45%}
+@media (prefers-color-scheme:dark){.cell.mine::before{background:#000}}
+.cell.hit{transform:scale(.82)}
+.cell.bad{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media (prefers-color-scheme:dark){.frame{background:#0a0a0c;border:1px solid var(--line)}}
+.hud{display:flex;justify-content:space-between;align-items:center;color:#f2efe8;font-weight:700;font-size:15px;padding:2px 6px 12px}
+.hud .score{font-size:22px;font-weight:800}
+.hud .score small{font-size:13px;font-weight:600;color:#a5a5ab;margin-left:6px}
+.tryline{font-size:15px;color:var(--mut);text-align:center;min-height:1.5em}
+.tryline button{font:inherit;font-weight:800;color:var(--hot);background:none;border:0;cursor:pointer;padding:4px;text-decoration:underline}
+
+section{padding:56px 0 8px}
+h2.t{font-size:clamp(28px,4.6vw,40px);letter-spacing:-1px;line-height:1.1;margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 28px;max-width:36em}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.mode{display:flex;flex-direction:column;gap:14px}
+.phone{background:#17181c;border-radius:34px;padding:9px;box-shadow:0 18px 40px rgba(0,0,0,.14)}
+.phone img{width:100%;height:auto;aspect-ratio:1/2;display:block;border-radius:26px;background:var(--soft)}
+.mode .txt{padding:0 6px}
+.mode h3{margin:0 0 4px;font-size:20px}
+.mode p{margin:0;color:var(--mut);font-size:16px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.fact b{display:block;font-size:26px;letter-spacing:-.5px}
+.fact span{color:var(--mut);font-size:15px}
+.cta2{text-align:center;padding:60px 0 0}
+.cta2 a.go{display:inline-block;text-decoration:none;font-weight:800;background:var(--acc);color:#fff;border-radius:14px;padding:14px 24px}
+footer{color:var(--mut);font-size:15px;margin-top:64px;padding-top:20px;padding-bottom:48px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 16px}
+footer nav a{color:var(--mut);text-decoration:none}
+footer nav a:hover{color:var(--hot)}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;gap:28px;padding-top:28px}
+  .hero .stage{order:2}
+  form{max-width:none}
+  .modes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 -20px;padding:4px 20px 18px;scrollbar-width:none}
+  .modes::-webkit-scrollbar{display:none}
+  .mode{flex:0 0 68%;scroll-snap-align:center}
+  .facts{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:420px){.row{flex-direction:column}button.go{min-height:52px}}
+@media (prefers-reduced-motion:reduce){.cell{transition:none}.cell.bad{animation:none}}
+</style>
 </head>
 <body>
-<header><a class="logo" href="index.html">Flash Find<span>.</span></a><nav aria-label="Pages"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="delete-account.html">Delete account</a><a href="support.html">Support</a></nav></header>
-<main>
-<h1>Flash Find</h1>
-<p>A fast reaction game for Android by JaKe Studio. Lights flash. Tap them before they fade. Skip the mines.</p>
-<ul class="links">
-<li><a href="privacy.html">Privacy policy<small>What data the game uses, why, and your choices</small></a></li>
-<li><a href="terms.html">Terms of use<small>The rules for playing Flash Find</small></a></li>
-<li><a href="delete-account.html">Delete your account<small>In the game or by email</small></a></li>
-<li><a href="support.html">Support<small>Questions, problems and ideas</small></a></li>
-</ul>
+<header class="wrap">
+  <a class="brand" href="./"><img src="assets/icon-192.png" alt="" width="36" height="36">Flash Find</a>
+  <span class="pill">Coming soon · Android</span>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Lights flash.<br><em>Tap them</em> before they fade.</h1>
+      <p class="lead">A fast reflex game for all ages. Chase your best score in Arcade, beat 60 levels, take on the Daily board and duel your friends online.</p>
+
+      <form id="signup" novalidate>
+        <div class="ask">
+          <label class="f" for="email">Get an email the day it launches</label>
+          <div class="row">
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="msg">
+            <button class="go" type="submit">Get notified</button>
+          </div>
+          <label class="check"><input type="checkbox" id="consent" required> <span><b>Email me when Flash Find launches.</b> One email, no spam. You can ask to be removed any time.</span></label>
+          <label class="check"><input type="checkbox" id="beta"> <span>I have an Android phone and want to <b>test it early</b>. Use the email of your Google Play account.</span></label>
+          <div class="hp" aria-hidden="true"><label>Leave empty <input id="website" tabindex="-1" autocomplete="off"></label></div>
+          <p class="msg" id="msg" role="status" aria-live="polite"></p>
+          <p class="small">We use your email only for this. See the <a href="privacy.html#release-news">privacy policy</a>.</p>
+        </div>
+        <div class="done" tabindex="-1">
+          <h2>You're on the list!</h2>
+          <p id="doneText">We'll email you the day Flash Find launches.</p>
+          <div class="share">
+            <button type="button" id="shareBtn">Share with a friend</button>
+            <button type="button" id="copyBtn">Copy link</button>
+          </div>
+          <a class="go play" id="playBtn" href="#">Pre-register on Google Play</a>
+        </div>
+      </form>
+    </div>
+
+    <div class="stage">
+      <div class="frame">
+        <div class="hud"><span class="score" id="score">0<small>points</small></span><span id="timer">Tap a light</span></div>
+        <div class="board" id="board" role="group" aria-label="Try it: tap the lights"></div>
+      </div>
+      <p class="tryline" id="tryline">Try it: tap the coral lights. Gold is worth more. Skip the dark mines.</p>
+    </div>
+  </div>
+
+  <section>
+    <h2 class="t">More than one way to play</h2>
+    <p class="sub">Short rounds you can play anywhere, with a lot to unlock along the way.</p>
+    <div class="modes">
+      <article class="mode"><div class="phone"><img src="assets/shot-arcade.webp" alt="Arcade mode with glowing lights on the board" loading="lazy" width="540" height="1080"></div><div class="txt"><h3>Arcade</h3><p>It gets faster and faster. Rare power-ups help you go further.</p></div></article>
+      <article class="mode"><div class="phone"><img src="assets/shot-campaign.webp" alt="Campaign map with levels and stars" loading="lazy" width="540" height="1080"></div><div class="txt"><h3>Campaign</h3><p>60 levels in 5 worlds, each with a boss. Collect all 180 stars.</p></div></article>
+      <article class="mode"><div class="phone"><img src="assets/shot-duel.webp" alt="An online duel between two players" loading="lazy" width="540" height="1080"></div><div class="txt"><h3>Duels</h3><p>Play a friend on one phone, or online with a room code.</p></div></article>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>100</b><span>ranks to climb</span></div>
+      <div class="fact"><b>Daily</b><span>same board for everyone</span></div>
+      <div class="fact"><b>World</b><span>leaderboards</span></div>
+      <div class="fact"><b>Free</b><span>to play</span></div>
+    </div>
+  </section>
+
+  <div class="cta2"><a class="go" href="#signup" id="toTop">Get notified</a></div>
 </main>
-<footer>© 2026 JaKe Studio. Flash Find is made by JaKe Studio in Bosnia and Herzegovina.</footer>
+
+<footer class="wrap">
+  <span>© 2026 JaKe Studio · Made in Bosnia and Herzegovina</span>
+  <nav aria-label="Legal and support">
+    <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="delete-account.html">Delete account</a><a href="support.html">Support</a><a href="mailto:jkerim.dev@gmail.com">Contact</a>
+  </nav>
+</footer>
+
+<script>
+(function(){
+  // ---- settings ----
+  var SB_URL = "https://nyezoilofygcfnabtzzf.supabase.co";
+  var SB_KEY = "sb_publishable_Mfj7JbZvSOEVj5NY94P8jw_l0xD0wVg"; // public key, safe in a web page
+  var PLAY_URL = ""; // put the Google Play pre-registration link here when it exists
+  var PAGE_URL = "https://jkerim02.github.io/flashfind-legal/";
+
+  // where the visitor came from: ?src=yt / tt / ig (or utm_source)
+  var q = new URLSearchParams(location.search);
+  var src = (q.get("src") || q.get("utm_source") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 20);
+  if (!src && document.referrer) {
+    try {
+      var h = new URL(document.referrer).hostname;
+      if (/youtube|youtu\.be/.test(h)) src = "yt"; else if (/tiktok/.test(h)) src = "tt";
+      else if (/instagram/.test(h)) src = "ig"; else if (/facebook|fb\./.test(h)) src = "fb";
+    } catch (e) {}
+  }
+
+  var form = document.getElementById("signup"), email = document.getElementById("email"),
+      consent = document.getElementById("consent"), beta = document.getElementById("beta"),
+      msg = document.getElementById("msg"), btn = form.querySelector("button.go");
+
+  function say(t, err) { msg.textContent = t; msg.className = "msg" + (err ? " err" : ""); }
+  email.addEventListener("input", function () { email.removeAttribute("aria-invalid"); if (msg.classList.contains("err")) say(""); });
+  consent.addEventListener("change", function () { if (consent.checked && msg.classList.contains("err")) say(""); });
+
+  if (localStorage.getItem("ff.waitlist")) showDone(localStorage.getItem("ff.waitlist") === "beta");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (document.getElementById("website").value) { showDone(false); return; } // a bot filled the hidden field
+    var v = email.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v)) { email.setAttribute("aria-invalid", "true"); say("Please check your email address.", true); email.focus(); return; }
+    if (!consent.checked) { say("Tick the box so we're allowed to email you.", true); consent.focus(); return; }
+    btn.disabled = true; btn.textContent = "Adding you..."; say("");
+    fetch(SB_URL + "/rest/v1/rpc/join_waitlist", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: SB_KEY, Authorization: "Bearer " + SB_KEY },
+      body: JSON.stringify({ p_email: v, p_beta: beta.checked, p_source: src || "web", p_consent: true })
+    }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (res) {
+        if (res === "ok") { localStorage.setItem("ff.waitlist", beta.checked ? "beta" : "1"); showDone(beta.checked); }
+        else if (res === "limit") say("Too many sign-ups from this network. Try again in an hour.", true);
+        else { email.setAttribute("aria-invalid", "true"); say("Please check your email address.", true); }
+      })
+      .catch(function () { say("Couldn't reach the server. Check your connection and try again.", true); })
+      .finally(function () { btn.disabled = false; btn.textContent = "Get notified"; });
+  });
+
+  function showDone(isBeta) {
+    form.classList.add("sent");
+    document.getElementById("doneText").textContent = isBeta
+      ? "We'll email you the day Flash Find launches. We'll also add you to the early test and send you the link."
+      : "We'll email you the day Flash Find launches.";
+    if (PLAY_URL) { var p = document.getElementById("playBtn"); p.href = PLAY_URL; p.style.display = "inline-block"; }
+  }
+
+  var shareText = "Flash Find: a fast reflex game. Get notified when it launches:";
+  document.getElementById("shareBtn").addEventListener("click", function () {
+    if (navigator.share) navigator.share({ title: "Flash Find", text: shareText, url: PAGE_URL + "?src=friend" }).catch(function () {});
+    else copy();
+  });
+  document.getElementById("copyBtn").addEventListener("click", copy);
+  function copy() {
+    var b = document.getElementById("copyBtn");
+    (navigator.clipboard ? navigator.clipboard.writeText(PAGE_URL + "?src=friend") : Promise.reject())
+      .then(function () { b.textContent = "Link copied"; }, function () { b.textContent = PAGE_URL; });
+  }
+  document.getElementById("toTop").addEventListener("click", function (e) {
+    e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" });
+    if (!form.classList.contains("sent")) setTimeout(function () { email.focus({ preventScroll: true }); }, 300);
+  });
+
+  // ---- tiny playable board ----
+  var board = document.getElementById("board"), scoreEl = document.getElementById("score"),
+      timerEl = document.getElementById("timer"), tryline = document.getElementById("tryline");
+  var cells = [], state = [], score = 0, best = 0, playing = false, ends = 0, spawnT, tickT, demoT;
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  for (var i = 0; i < 16; i++) {
+    var c = document.createElement("button");
+    c.type = "button"; c.className = "cell"; c.setAttribute("aria-label", "Light " + (i + 1));
+    c.addEventListener("pointerdown", tap.bind(null, i));
+    c.addEventListener("keydown", function (n, e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tap(n); } }.bind(null, i));
+    board.appendChild(c); cells.push(c); state.push(null);
+  }
+  function setScore() { scoreEl.innerHTML = score + "<small>points</small>"; }
+  function clearCell(n) { state[n] = null; cells[n].className = "cell"; }
+  function light(kind, life) {
+    var free = []; for (var i = 0; i < 16; i++) if (!state[i]) free.push(i);
+    if (!free.length) return;
+    var n = free[Math.floor(Math.random() * free.length)], id = Math.random();
+    state[n] = { kind: kind, id: id }; cells[n].className = "cell " + kind;
+    setTimeout(function () { if (state[n] && state[n].id === id) clearCell(n); }, life);
+  }
+  function demo() { // calm idle animation until someone taps
+    clearTimeout(demoT);
+    if (playing) return;
+    if (!reduce) light(Math.random() < .12 ? "gold" : Math.random() < .1 ? "mine" : "on", 900);
+    demoT = setTimeout(demo, reduce ? 2000 : 520);
+  }
+  function start() {
+    playing = true; score = 0; setScore(); ends = Date.now() + 15000;
+    for (var i = 0; i < 16; i++) clearCell(i);
+    tryline.textContent = "Go! 15 seconds.";
+    var pace = 750;
+    (function spawn() {
+      if (!playing) return;
+      var r = Math.random();
+      light(r < .1 ? "gold" : r < .22 ? "mine" : "on", Math.max(650, pace + 300));
+      pace = Math.max(380, pace - 18);
+      spawnT = setTimeout(spawn, pace);
+    })();
+    (function tick() {
+      var left = Math.max(0, Math.ceil((ends - Date.now()) / 1000));
+      timerEl.textContent = left + "s";
+      if (left <= 0) return stop();
+      tickT = setTimeout(tick, 200);
+    })();
+  }
+  function stop() {
+    playing = false; clearTimeout(spawnT); clearTimeout(tickT);
+    for (var i = 0; i < 16; i++) clearCell(i);
+    best = Math.max(best, score);
+    timerEl.textContent = "Best " + best;
+    tryline.innerHTML = "";
+    var t = document.createElement("span");
+    t.textContent = score + " points! The real game has 60 levels, power-ups and duels. ";
+    var again = document.createElement("button"); again.type = "button"; again.textContent = "Play again";
+    again.addEventListener("click", start);
+    tryline.appendChild(t); tryline.appendChild(again);
+    setTimeout(demo, 1200);
+  }
+  function tap(n) {
+    var s = state[n];
+    if (!playing) { if (s && s.kind !== "mine") { clearTimeout(demoT); start(); } return; }
+    if (!s) return;
+    if (s.kind === "mine") { score = Math.max(0, score - 5); cells[n].classList.add("bad"); setTimeout(clearCell.bind(null, n), 250); state[n] = null; if (navigator.vibrate) navigator.vibrate(40); }
+    else { score += s.kind === "gold" ? 5 : 1; cells[n].classList.add("hit"); state[n] = null; setTimeout(clearCell.bind(null, n), 110); if (navigator.vibrate) navigator.vibrate(8); }
+    setScore();
+  }
+  demo();
+})();
+</script>
 </body>
 </html>
