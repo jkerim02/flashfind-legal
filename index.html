@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Flash Find: Reflex Game | Coming soon to Android</title>
-<meta name="description" content="Lights flash. Tap them before they fade. Skip the mines. Flash Find is a fast reflex game for Android by JaKe Studio. Get an email the day it launches.">
+<title>Flash Find: Reflex Game | Coming soon to Android and iPhone</title>
+<meta name="description" content="Lights flash. Tap them before they fade. Skip the mines. Flash Find is a fast reflex game for Android and iPhone by JaKe Studio. Get an email the day it launches.">
 <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111215" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Flash Find">
 <meta property="og:title" content="Flash Find: Reflex Game, coming soon">
-<meta property="og:description" content="Lights flash. Tap them before they fade. Get notified when it launches on Android.">
+<meta property="og:description" content="Lights flash. Tap them before they fade. Get notified when it launches on Google Play and the App Store.">
 <meta property="og:url" content="https://jkerim02.github.io/flashfind-legal/">
 <meta property="og:image" content="https://jkerim02.github.io/flashfind-legal/assets/share.png">
 <meta property="og:image:width" content="1024">
@@ -23,16 +23,16 @@
 @font-face{font-family:Outfit;font-weight:400 800;font-display:swap;src:url(assets/outfit.woff2) format("woff2")}
 :root{--bg:#f4f1ea;--card:#fff;--ink:#17181c;--mut:#5d5e64;--line:#e0dace;--soft:#efebe3;--hot:#c2371a;--acc:#ff5a36;--btn:#17181c;--btnT:#fff;--ok:#0f8a64;--off:#d8d1c3}
 @media (prefers-color-scheme:dark){:root{--bg:#111215;--card:#1b1c21;--ink:#f2efe8;--mut:#a5a5ab;--line:#303138;--soft:#24262c;--hot:#ff8a6b;--btn:#f2efe8;--btnT:#17181c;--ok:#3ddba6;--off:#3a3c44}}
-*{box-sizing:border-box}
+*{box-sizing:border-box}[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Outfit,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:var(--hot)}
 a:focus-visible,button:focus-visible,input:focus-visible,.cell:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 header.wrap{display:flex;align-items:center;justify-content:space-between;padding-top:18px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.4px;color:var(--ink);text-decoration:none}
+.brand{display:flex;white-space:nowrap;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.4px;color:var(--ink);text-decoration:none}
 .brand img{width:36px;height:36px;border-radius:10px}
-.pill{font-size:14px;font-weight:600;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.pill{white-space:nowrap;font-size:14px;font-weight:600;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
 .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:44px 0 24px}
 h1{font-size:clamp(40px,7.4vw,68px);line-height:1.02;letter-spacing:-2px;margin:0 0 14px;font-weight:800}
 h1 em{font-style:normal;color:var(--acc)}
@@ -59,7 +59,17 @@ form.sent .ask{display:none}form.sent .done{display:block}
 .share button,.share a{font:inherit;font-size:15px;font-weight:700;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:9px 14px;cursor:pointer;text-decoration:none}
 .share button:hover,.share a:hover{border-color:var(--acc)}
 .play{display:none;margin-top:14px}
+button.link{font:inherit;font-size:14px;color:var(--hot);background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline}
 .small{font-size:14px;color:var(--mut);margin-top:12px}
+fieldset.plat{border:0;padding:0;margin:0 0 14px;min-width:0}
+fieldset.plat legend{font-weight:700;font-size:15px;padding:0;margin:0 0 6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);font-weight:700;cursor:pointer;position:relative}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg svg{width:20px;height:20px;flex:none}
+.seg label:has(input:checked){border-color:var(--acc);background:rgba(255,90,54,.09);color:var(--ink)}
+.seg label:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:3px}
+.seg label small{font-weight:500;color:var(--mut);font-size:13px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
 /* the board */
@@ -113,31 +123,38 @@ footer nav a:hover{color:var(--hot)}
   .mode{flex:0 0 68%;scroll-snap-align:center}
   .facts{grid-template-columns:repeat(2,1fr)}
 }
-@media (max-width:420px){.row{flex-direction:column}button.go{min-height:52px}}
+@media (max-width:420px){.pill .cs{display:none}.seg label small{display:none}.row{flex-direction:column}button.go{min-height:52px}}
 @media (prefers-reduced-motion:reduce){.cell{transition:none}.cell.bad{animation:none}}
 </style>
 </head>
 <body>
 <header class="wrap">
   <a class="brand" href="./"><img src="assets/icon-192.png" alt="" width="36" height="36">Flash Find</a>
-  <span class="pill">Coming soon · Android</span>
+  <span class="pill"><span class="cs">Coming soon · </span>Android &amp; iPhone</span>
 </header>
 
 <main class="wrap">
   <div class="hero">
     <div>
       <h1>Lights flash.<br><em>Tap them</em> before they fade.</h1>
-      <p class="lead">A fast reflex game for all ages. Chase your best score in Arcade, beat 60 levels, take on the Daily board and duel your friends online.</p>
+      <p class="lead">A fast reflex game for all ages, coming to Android and iPhone. Chase your best score in Arcade, beat 60 levels, take on the Daily board and duel your friends online.</p>
 
       <form id="signup" novalidate>
         <div class="ask">
+          <fieldset class="plat" id="plat">
+            <legend>Which phone do you have?</legend>
+            <div class="seg">
+              <label><input type="radio" name="platform" value="android" checked><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.4.4 0 00-.69-.4l-1.87 3.23A11.4 11.4 0 0012 8.1c-1.75 0-3.4.37-4.88 1.03L5.25 5.9a.4.4 0 10-.69.4L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>Android <small>Google Play</small></label>
+              <label><input type="radio" name="platform" value="ios"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.5 2.05-3.7 2.14-3.76a4.6 4.6 0 00-3.62-1.96c-1.54-.16-3 .9-3.79.9-.78 0-1.98-.88-3.26-.86A4.83 4.83 0 003.8 9.4c-1.75 3.03-.45 7.5 1.25 9.96.83 1.2 1.82 2.55 3.12 2.5 1.25-.05 1.72-.81 3.24-.81 1.51 0 1.94.81 3.26.78 1.35-.02 2.2-1.22 3.02-2.43a10.7 10.7 0 001.37-2.82 4.37 4.37 0 01-2.66-4zM13.9 5.24A4.37 4.37 0 0014.93 2a4.45 4.45 0 00-2.88 1.49 4.16 4.16 0 00-1.05 3.13 3.68 3.68 0 002.9-1.38z"/></svg>iPhone <small>App Store</small></label>
+            </div>
+          </fieldset>
           <label class="f" for="email">Get an email the day it launches</label>
           <div class="row">
             <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="msg">
             <button class="go" type="submit">Get notified</button>
           </div>
           <label class="check"><input type="checkbox" id="consent" required> <span><b>Email me when Flash Find launches.</b> One email, no spam. You can ask to be removed any time.</span></label>
-          <label class="check"><input type="checkbox" id="beta"> <span>I have an Android phone and want to <b>test it early</b>. Use the email of your Google Play account.</span></label>
+          <label class="check" id="betaRow"><input type="checkbox" id="beta"> <span>I have an Android phone and want to <b>test it early</b>. Use the email of your Google Play account.</span></label>
           <div class="hp" aria-hidden="true"><label>Leave empty <input id="website" tabindex="-1" autocomplete="off"></label></div>
           <p class="msg" id="msg" role="status" aria-live="polite"></p>
           <p class="small">We use your email only for this. See the <a href="privacy.html#release-news">privacy policy</a>.</p>
@@ -150,6 +167,7 @@ footer nav a:hover{color:var(--hot)}
             <button type="button" id="copyBtn">Copy link</button>
           </div>
           <a class="go play" id="playBtn" href="#">Pre-register on Google Play</a>
+          <p class="small"><button type="button" class="link" id="againBtn">Sign up another email or phone</button></p>
         </div>
       </form>
     </div>
@@ -214,13 +232,22 @@ footer nav a:hover{color:var(--hot)}
 
   function say(t, err) { msg.textContent = t; msg.className = "msg" + (err ? " err" : ""); }
   email.addEventListener("input", function () { email.removeAttribute("aria-invalid"); if (msg.classList.contains("err")) say(""); });
+  function platform() { var r = form.querySelector('input[name=platform]:checked'); return r ? r.value : "android"; }
+  var betaRow = document.getElementById("betaRow");
+  function syncPlat() { var ios = platform() === "ios"; betaRow.hidden = ios; if (ios) beta.checked = false; }
+  form.querySelectorAll("input[name=platform]").forEach(function (r) { r.addEventListener("change", syncPlat); });
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+    form.querySelector("input[value=ios]").checked = true;
+  }
+  syncPlat();
   consent.addEventListener("change", function () { if (consent.checked && msg.classList.contains("err")) say(""); });
 
-  if (localStorage.getItem("ff.waitlist")) showDone(localStorage.getItem("ff.waitlist") === "beta");
+  var saved = localStorage.getItem("ff.waitlist");
+  if (saved) showDone(saved === "beta", saved === "ios" ? "ios" : "android");
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (document.getElementById("website").value) { showDone(false); return; } // a bot filled the hidden field
+    if (document.getElementById("website").value) { showDone(false, platform()); return; } // a bot filled the hidden field
     var v = email.value.trim();
     if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v)) { email.setAttribute("aria-invalid", "true"); say("Please check your email address.", true); email.focus(); return; }
     if (!consent.checked) { say("Tick the box so we're allowed to email you.", true); consent.focus(); return; }
@@ -228,10 +255,10 @@ footer nav a:hover{color:var(--hot)}
     fetch(SB_URL + "/rest/v1/rpc/join_waitlist", {
       method: "POST",
       headers: { "Content-Type": "application/json", apikey: SB_KEY, Authorization: "Bearer " + SB_KEY },
-      body: JSON.stringify({ p_email: v, p_beta: beta.checked, p_source: src || "web", p_consent: true })
+      body: JSON.stringify({ p_email: v, p_beta: beta.checked, p_source: src || "web", p_consent: true, p_platform: platform() })
     }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (res) {
-        if (res === "ok") { localStorage.setItem("ff.waitlist", beta.checked ? "beta" : "1"); showDone(beta.checked); }
+        if (res === "ok") { var pl = platform(); localStorage.setItem("ff.waitlist", beta.checked ? "beta" : pl); showDone(beta.checked, pl); }
         else if (res === "limit") say("Too many sign-ups from this network. Try again in an hour.", true);
         else { email.setAttribute("aria-invalid", "true"); say("Please check your email address.", true); }
       })
@@ -239,13 +266,18 @@ footer nav a:hover{color:var(--hot)}
       .finally(function () { btn.disabled = false; btn.textContent = "Get notified"; });
   });
 
-  function showDone(isBeta) {
+  function showDone(isBeta, pl) {
     form.classList.add("sent");
+    var store = pl === "ios" ? "on the App Store" : "on Google Play";
     document.getElementById("doneText").textContent = isBeta
-      ? "We'll email you the day Flash Find launches. We'll also add you to the early test and send you the link."
-      : "We'll email you the day Flash Find launches.";
-    if (PLAY_URL) { var p = document.getElementById("playBtn"); p.href = PLAY_URL; p.style.display = "inline-block"; }
+      ? "We'll email you the day Flash Find launches " + store + ". We'll also add you to the early test and send you the link."
+      : "We'll email you the day Flash Find launches " + store + ".";
+    if (pl !== "ios" && PLAY_URL) { var p = document.getElementById("playBtn"); p.href = PLAY_URL; p.style.display = "inline-block"; }
   }
+
+  document.getElementById("againBtn").addEventListener("click", function () {
+    localStorage.removeItem("ff.waitlist"); form.classList.remove("sent"); email.value = ""; beta.checked = false; say(""); email.focus();
+  });
 
   var shareText = "Flash Find: a fast reflex game. Get notified when it launches:";
   document.getElementById("shareBtn").addEventListener("click", function () {
